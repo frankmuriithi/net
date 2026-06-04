@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS • Ultra-Fast WiFi Networks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 59 130 246;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(45deg, #0f172a, #1e2937);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: rgb(59 130 246);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .signal-wave {
+            animation: signalPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes signalPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .gallery-img {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1) contrast(1.2);
+        }
+    </style>
+</head>
+<body class="tail-container bg-slate-950 text-slate-100 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-700">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div id="logo" class="w-10 h-10 bg-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-blue-500/50">
+                    <span class="logo-font">N</span>
+                </div>
+                <div>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter">NEXUS</span>
+                    <span class="text-xs block -mt-1 text-blue-400 tracking-[2px]">CONNECT</span>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+                <a href="#services" class="nav-link text-slate-300 hover:text-white transition-colors">Services</a>
+                <a href="#plans" class="nav-link text-slate-300 hover:text-white transition-colors">Plans</a>
+                <a href="#products" class="nav-link text-slate-300 hover:text-white transition-colors">Shop</a>
+                <a href="#portfolio" class="nav-link text-slate-300 hover:text-white transition-colors">Work</a>
+                <a href="#about" class="nav-link text-slate-300 hover:text-white transition-colors">About</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/1234567890" target="_blank"
+                   class="flex items-center gap-2 bg-green-500 hover:bg-green-600 transition-all px-5 py-3 rounded-2xl text-sm font-semibold shadow-lg shadow-green-500/30">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    <span class="hidden sm:inline">Chat</span>
+                </a>
+                
+                <!-- Call -->
+                <a href="tel:+1234567890"
+                   class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all px-5 py-3 rounded-2xl text-sm font-semibold">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="hidden sm:inline">Call</span>
+                </a>
+                
+                <button onclick="document.getElementById('contact-modal').classList.remove('hidden')"
+                        class="bg-blue-600 hover:bg-blue-500 transition-all px-8 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2">
+                    <span>Get Connected</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center relative">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#3b82f630_0%,transparent_70%)]"></div>
+        
+        <!-- Background signal lines -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent"></div>
+            <div class="absolute top-2/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent"></div>
+            <div class="absolute top-3/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent"></div>
+        </div>
+
+        <div class="max-w-screen-2xl mx-auto px-8 pt-20 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-slate-900 border border-blue-900 rounded-full px-6 py-2 text-sm">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="text-blue-400 font-medium">GIGABIT READY • 99.9% UPTIME</span>
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-semibold tracking-tighter leading-none logo-font">
+                    FASTER.<br>STRONGER.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">EVERYWHERE.</span>
+                </h1>
+                
+                <p class="text-xl text-slate-400 max-w-lg">
+                    Professional WiFi installation, mesh networking, and enterprise-grade technical support. 
+                    Your connection, perfected.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('plans').scrollIntoView({behavior: 'smooth'})"
+                            class="bg-white text-slate-900 hover:bg-slate-100 transition-all px-10 py-6 rounded-3xl text-lg font-semibold flex items-center gap-3 group">
+                        SEE PLANS
+                        <span class="block w-3 h-3 bg-green-400 rounded-full group-active:animate-ping"></span>
+                    </button>
+                    
+                    <button onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'})"
+                            class="border border-slate-400 hover:border-white transition-all px-10 py-6 rounded-3xl text-lg font-medium flex items-center gap-3">
+                        <i class="fas fa-images"></i>
+                        OUR WORK
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm pt-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-400 text-2xl"></i>
+                        <div>
+                            <div class="font-semibold">500+</div>
+                            <div class="text-slate-400">Happy Clients</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-wifi text-blue-400 text-2xl signal-wave"></i>
+                        <div>
+                            <div class="font-semibold">10Gbps</div>
+                            <div class="text-slate-400">Max Speeds</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Visual -->
+            <div class="relative hidden md:block">
+                <div class="absolute -inset-10 bg-gradient-to-br from-blue-500/20 to-cyan-400/10 rounded-[4rem] -rotate-6"></div>
+                <img src="https://picsum.photos/id/1015/800/900" alt="Modern WiFi Setup" 
+                     class="rounded-3xl shadow-2xl shadow-blue-500/30 relative z-10 w-full h-auto border border-slate-700">
+                
+                <!-- Floating badges -->
+                <div class="absolute -top-6 -right-6 glass px-6 py-4 rounded-3xl flex items-center gap-3 shadow-xl">
+                    <div class="text-4xl">⚡</div>
+                    <div>
+                        <div class="text-sm font-medium">Live Speed</div>
+                        <div class="text-2xl font-bold text-green-400">987 <span class="text-base">Mbps</span></div>
+                    </div>
+                </div>
+                
+                <div class="absolute -bottom-8 left-12 glass px-8 py-5 rounded-3xl flex items-center gap-4 shadow-xl">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-blue-400 rounded-2xl border-2 border-slate-900 flex items-center justify-center text-xs font-bold">5G</div>
+                        <div class="w-8 h-8 bg-cyan-400 rounded-2xl border-2 border-slate-900 flex items-center justify-center text-xs font-bold">AX</div>
+                    </div>
+                    <div class="text-sm leading-tight">
+                        <div class="font-semibold">WiFi 7 Ready</div>
+                        <div class="text-slate-400">Mesh Systems</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2">
+            <div class="text-xs tracking-widest text-slate-400">SCROLL FOR MORE</div>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-28 bg-slate-900">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <span class="px-6 py-2 bg-blue-900/50 text-blue-400 text-sm rounded-full">WHAT WE DO</span>
+                <h2 class="text-5xl font-semibold tracking-tight mt-4">Premium Connectivity Solutions</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-slate-800/50 border border-slate-700 rounded-3xl p-10 card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition-transform">
+                        📡
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">WiFi Installation</h3>
+                    <p class="text-slate-400">Full home &amp; office WiFi network deployment. From single router to whole-home mesh systems.</p>
+                    <ul class="mt-8 space-y-4 text-sm">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Site survey &amp; planning</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Professional cabling</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Mesh optimization</li>
+                    </ul>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-slate-800/50 border border-slate-700 rounded-3xl p-10 card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-400 rounded-2xl flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition-transform">
+                        🛠️
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Technical Support</h3>
+                    <p class="text-slate-400">24/7 expert support for all your networking needs. Troubleshooting, optimization &amp; maintenance.</p>
+                    <ul class="mt-8 space-y-4 text-sm">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Remote diagnostics</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Firmware updates</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Security audits</li>
+                    </ul>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-slate-800/50 border border-slate-700 rounded-3xl p-10 card-hover group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-400 rounded-2xl flex items-center justify-center text-4xl mb-8 group-hover:rotate-12 transition-transform">
+                        🔒
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Enterprise Solutions</h3>
+                    <p class="text-slate-400">Business-grade networks, guest WiFi, VLANs, VPN integration and managed services.</p>
+                    <ul class="mt-8 space-y-4 text-sm">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Multi-site deployment</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Network monitoring</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-400"></i> Scalable infrastructure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANS -->
+    <section id="plans" class="py-28 bg-slate-950">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-semibold tracking-tight">Choose Your Speed</h2>
+                <p class="text-slate-400 mt-3 max-w-md mx-auto">All plans include installation, equipment, and ongoing support</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Plan 1 -->
+                <div class="border border-slate-700 rounded-3xl p-8 hover:border-blue-500 transition-all">
+                    <div class="text-blue-400 font-medium mb-2">STARTER</div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-7xl font-semibold">$49</span>
+                        <span class="text-slate-400">/mo</span>
+                    </div>
+                    <div class="h-px bg-slate-700 my-8"></div>
+                    <ul class="space-y-6 mb-12">
+                        <li class="flex justify-between"><span class="text-slate-300">Up to 300 Mbps</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">1 Router</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Basic Mesh</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Remote Support</span><span class="text-emerald-400">✓</span></li>
+                    </ul>
+                    <button onclick="selectPlan(this)" 
+                            class="w-full py-6 text-center border border-slate-600 hover:bg-slate-800 rounded-2xl font-semibold transition-colors">
+                        SELECT PLAN
+                    </button>
+                </div>
+                
+                <!-- Plan 2 - Popular -->
+                <div class="border-2 border-blue-500 rounded-3xl p-8 relative -mt-4 shadow-2xl shadow-blue-500/20 scale-105">
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-8 py-2 rounded-3xl">MOST POPULAR</div>
+                    <div class="text-cyan-400 font-medium mb-2">PRO</div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-7xl font-semibold">$89</span>
+                        <span class="text-slate-400">/mo</span>
+                    </div>
+                    <div class="h-px bg-slate-700 my-8"></div>
+                    <ul class="space-y-6 mb-12">
+                        <li class="flex justify-between"><span class="text-slate-300">Up to 1 Gbps</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">WiFi 6E Router</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Whole Home Mesh</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Priority Support</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Security Suite</span><span class="text-emerald-400">✓</span></li>
+                    </ul>
+                    <button onclick="selectPlan(this)" 
+                            class="w-full py-6 text-center bg-blue-600 hover:bg-blue-500 rounded-2xl font-semibold transition-all">
+                        GET STARTED
+                    </button>
+                </div>
+                
+                <!-- Plan 3 -->
+                <div class="border border-slate-700 rounded-3xl p-8 hover:border-purple-500 transition-all">
+                    <div class="text-purple-400 font-medium mb-2">ENTERPRISE</div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-7xl font-semibold">$169</span>
+                        <span class="text-slate-400">/mo</span>
+                    </div>
+                    <div class="h-px bg-slate-700 my-8"></div>
+                    <ul class="space-y-6 mb-12">
+                        <li class="flex justify-between"><span class="text-slate-300">Up to 10 Gbps</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">WiFi 7 Hardware</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Multi-AP Coverage</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">Dedicated Engineer</span><span class="text-emerald-400">✓</span></li>
+                        <li class="flex justify-between"><span class="text-slate-300">SLA Guarantee</span><span class="text-emerald-400">✓</span></li>
+                    </ul>
+                    <button onclick="selectPlan(this)" 
+                            class="w-full py-6 text-center border border-slate-600 hover:bg-slate-800 rounded-2xl font-semibold transition-colors">
+                        CONTACT SALES
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="py-28 bg-slate-900">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-sm uppercase tracking-widest text-slate-400">Hardware Store</span>
+                    <h2 class="text-5xl font-semibold">Featured Equipment</h2>
+                </div>
+                <a href="#" class="text-blue-400 flex items-center gap-2 hover:gap-4 transition-all">
+                    Browse all <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover">
+                    <img src="https://picsum.photos/id/201/400/300" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="font-semibold">TP-Link Deco XE75</div>
+                        <div class="text-sm text-slate-400">WiFi 6E Mesh System</div>
+                        <div class="mt-6 flex justify-between items-end">
+                            <div class="text-3xl font-bold">$349</div>
+                            <button class="bg-white text-slate-900 px-6 py-3 rounded-2xl text-sm font-medium">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover">
+                    <img src="https://picsum.photos/id/237/400/300" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="font-semibold">Netgear Nighthawk</div>
+                        <div class="text-sm text-slate-400">Tri-Band Gaming Router</div>
+                        <div class="mt-6 flex justify-between items-end">
+                            <div class="text-3xl font-bold">$229</div>
+                            <button class="bg-white text-slate-900 px-6 py-3 rounded-2xl text-sm font-medium">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover">
+                    <img src="https://picsum.photos/id/180/400/300" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="font-semibold">Ubiquiti UniFi 7</div>
+                        <div class="text-sm text-slate-400">Enterprise Access Point</div>
+                        <div class="mt-6 flex justify-between items-end">
+                            <div class="text-3xl font-bold">$189</div>
+                            <button class="bg-white text-slate-900 px-6 py-3 rounded-2xl text-sm font-medium">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800 rounded-3xl overflow-hidden card-hover">
+                    <img src="https://picsum.photos/id/251/400/300" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="font-semibold">Eero Max 7</div>
+                        <div class="text-sm text-slate-400">Premium Mesh Router</div>
+                        <div class="mt-6 flex justify-between items-end">
+                            <div class="text-3xl font-bold">$599</div>
+                            <button class="bg-white text-slate-900 px-6 py-3 rounded-2xl text-sm font-medium">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="py-28 bg-slate-950">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-5xl font-semibold tracking-tight">Recent Installations</h2>
+                <button onclick="document.getElementById('upload-modal').classList.remove('hidden')" 
+                        class="flex items-center gap-3 border border-dashed border-slate-400 hover:border-blue-400 px-8 py-5 rounded-3xl transition-colors">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload Your Project</span>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <img onclick="viewImage(this)" src="https://picsum.photos/id/1015/600/600" class="gallery-img rounded-3xl cursor-pointer aspect-square object-cover">
+                <img onclick="viewImage(this)" src="https://picsum.photos/id/133/600/600" class="gallery-img rounded-3xl cursor-pointer aspect-square object-cover">
+                <img onclick="viewImage(this)" src="https://picsum.photos/id/201/600/600" class="gallery-img rounded-3xl cursor-pointer aspect-square object-cover">
+                <img onclick="viewImage(this)" src="https://picsum.photos/id/251/600/600" class="gallery-img rounded-3xl cursor-pointer aspect-square object-cover">
+                <img onclick="viewImage(this)" src="https://picsum.photos/id/180/600/600" class="gallery-img rounded-3xl cursor-pointer aspect-square object-cover">
+                <img onclick="viewImage(this)" src="https://picsum.photos/id/312/600/600" class="gallery-img rounded-3xl cursor-pointer aspect-square object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-28 bg-slate-900">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <div class="inline px-5 py-2 bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-900 font-bold rounded-full text-sm">EST. 2019</div>
+                        <h2 class="text-6xl font-semibold tracking-tighter leading-none mt-6">Connecting homes and businesses with lightning-fast, reliable networks.</h2>
+                        <p class="mt-8 text-lg text-slate-400">
+                            We don't just install routers. We engineer digital experiences that transform how you live and work.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="space-y-8">
+                            <div class="glass p-8 rounded-3xl">
+                                <div class="text-6xl font-bold text-blue-400">1500+</div>
+                                <div class="mt-2">Networks Deployed</div>
+                            </div>
+                            <div class="glass p-8 rounded-3xl">
+                                <div class="text-6xl font-bold text-cyan-400">4.98</div>
+                                <div class="mt-2">Average Rating</div>
+                            </div>
+                        </div>
+                        <div class="pt-20">
+                            <div class="glass p-8 rounded-3xl">
+                                <div class="flex gap-8">
+                                    <div>
+                                        <i class="fas fa-shield-alt text-5xl text-emerald-400"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-xl">Enterprise Security</div>
+                                        <div class="text-slate-400">We protect what matters most - your data and privacy.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-slate-950 border-t border-b border-slate-800">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="text-center italic text-2xl max-w-3xl mx-auto">
+                “Nexus transformed our entire office connectivity. We went from constant buffering to seamless 4K streaming across 40 devices. Their team is world-class.”
+            </div>
+            <div class="text-center mt-8 text-slate-400">- Sarah Chen, CEO at Lumora Studio</div>
+        </div>
+    </section>
+
+    <!-- FOOTER / FINAL CTA -->
+    <footer class="bg-black py-20">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-12">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-3xl">N</div>
+                    <span class="logo-font text-4xl font-semibold tracking-tighter">NEXUS</span>
+                </div>
+                
+                <div class="flex gap-8 text-sm">
+                    <a href="#" class="hover:text-blue-400 transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-blue-400 transition-colors">LinkedIn</a>
+                    <a href="#" class="hover:text-blue-400 transition-colors">Facebook</a>
+                </div>
+                
+                <div class="text-slate-500 text-sm">
+                    © 2026 Nexus Networks. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- UPLOAD MODAL -->
+    <div id="upload-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
+        <div class="bg-slate-900 rounded-3xl max-w-lg w-full mx-4 p-10">
+            <h3 class="text-2xl font-semibold mb-8">Share Your Project With Us</h3>
+            
+            <div class="border-2 border-dashed border-slate-600 hover:border-blue-400 rounded-3xl p-16 text-center transition-colors cursor-pointer">
+                <i class="fas fa-cloud-upload-alt text-6xl mb-6 text-slate-400"></i>
+                <p class="font-medium">Drop images or videos here</p>
+                <p class="text-slate-400 text-sm mt-1">or click to browse</p>
+            </div>
+            
+            <div class="mt-8 flex gap-4">
+                <button onclick="document.getElementById('upload-modal').classList.add('hidden')" 
+                        class="flex-1 py-6 border border-slate-600 rounded-2xl">Cancel</button>
+                <button onclick="fakeUpload()" 
+                        class="flex-1 py-6 bg-blue-600 rounded-2xl">Upload Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT MODAL -->
+    <div id="contact-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
+        <div class="bg-slate-900 rounded-3xl max-w-md w-full mx-4 p-10">
+            <h3 class="text-3xl font-semibold mb-2">Let's Get You Connected</h3>
+            <p class="text-slate-400">Tell us about your project</p>
+            
+            <form class="mt-10 space-y-6">
+                <input type="text" placeholder="Your name" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-6 outline-none focus:border-blue-500">
+                <input type="tel" placeholder="Phone number" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-6 outline-none focus:border-blue-500">
+                <textarea placeholder="Describe your space and needs..." rows="4" 
+                          class="w-full bg-slate-800 border border-slate-700 rounded-3xl px-6 py-6 outline-none focus:border-blue-500"></textarea>
+                
+                <button type="button" onclick="submitForm()" 
+                        class="w-full py-7 bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-950 font-bold text-lg rounded-3xl">
+                    SEND MESSAGE
+                </button>
+            </form>
+            
+            <button onclick="document.getElementById('contact-modal').classList.add('hidden')" 
+                    class="mt-6 text-slate-400 w-full">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already included
+        
+        function selectPlan(el) {
+            const buttons = document.querySelectorAll('#plans button');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-green-500', 'text-white');
+            });
+            el.classList.add('bg-green-500', 'text-white');
+            
+            setTimeout(() => {
+                alert("🎉 Thank you! Our team will contact you shortly to schedule your installation.");
+            }, 600);
+        }
+        
+        function fakeUpload() {
+            const modal = document.getElementById('upload-modal');
+            modal.innerHTML = `
+                <div class="bg-slate-900 rounded-3xl max-w-lg w-full mx-4 p-16 text-center">
+                    <i class="fas fa-check-circle text-7xl text-emerald-400 mb-6"></i>
+                    <h3 class="text-3xl font-semibold">Thank You!</h3>
+                    <p class="text-slate-400 mt-3">Your images have been received. We'll feature the best ones.</p>
+                    <button onclick="document.getElementById('upload-modal').classList.add('hidden'); location.reload()" 
+                            class="mt-12 px-12 py-5 bg-white text-slate-900 rounded-2xl font-semibold">Back to site</button>
+                </div>
+            `;
+        }
+        
+        function submitForm() {
+            alert("✅ Message received! We'll call you within the hour.");
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+        
+        function viewImage(img) {
+            const src = img.src;
+            const modalHTML = `
+                <div onclick="this.remove()" class="fixed inset-0 bg-black/95 flex items-center justify-center z-[200] p-8">
+                    <img src="${src}" class="max-h-[90vh] max-w-[90vw] rounded-3xl shadow-2xl">
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        // Keyboard escape support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modals = document.querySelectorAll('#upload-modal, #contact-modal');
+                modals.forEach(modal => {
+                    if (!modal.classList.contains('hidden')) modal.classList.add('hidden');
+                });
+            }
+        });
+        
+        // Scroll animation for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-2xl', 'shadow-black/80');
+            } else {
+                nav.classList.remove('shadow-2xl', 'shadow-black/80');
+            }
+        });
+        
+        // Initialize
+        console.log('%cNEXUS WiFi Frontend Loaded Successfully ✨', 'color:#3b82f6; font-family:monospace; font-size:13px');
+    </script>
+</body>
+</html>
